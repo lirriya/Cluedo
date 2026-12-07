@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="795.0" prefWidth="1180.0" styleClass="main-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cluedo.client.ControleurPlateau">
+
+   <top>
+      <HBox alignment="CENTER" prefHeight="50.0" styleClass="header-bar" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="labelStatut" styleClass="status-label" text="En attente des autres joueurs...">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+
+   <left>
+      <VBox alignment="TOP_CENTER" prefWidth="200.0" spacing="15.0" styleClass="sidebar, left-sidebar" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets left="15.0" right="15.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="section-label" text="Joueurs Connectés">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <VBox fx:id="conteneurJoueurs" alignment="TOP_LEFT" prefHeight="150.0" spacing="8.0" styleClass="players-container" />
+            
+            <Label styleClass="title-label" text="Mes Cartes">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </Label>
+            <VBox fx:id="conteneurCartes" alignment="CENTER" spacing="10.0" />
+         </children>
+      </VBox>
+   </left>
+
+   <center>
+      <ScrollPane fitToHeight="false" fitToWidth="false" styleClass="board-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <GridPane fx:id="grillePlateau" alignment="CENTER" gridLinesVisible="true" styleClass="board-grid">
+            </GridPane>
+         </content>
+      </ScrollPane>
+   </center>
+
+   <right>
+      <VBox prefWidth="260.0" spacing="12.0" styleClass="sidebar, right-sidebar" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+         <children>
+            <Label styleClass="title-label" text="Lobby / Configuration">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            
+            <Button fx:id="boutonDemarrer" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clicDemarrerPartie" styleClass="btn-primary" text="🚀 Démarrer la partie" />
+            
+            <Label styleClass="section-label" text="Actions de jeu">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
+            
+            <Button fx:id="boutonDe" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clicLancerDes" styleClass="btn-secondary" text="🎲 Lancer les dés" />
+            <Button fx:id="boutonSuggestion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clicSuggestion" styleClass="btn-secondary" text="🔍 Faire une suggestion" />
+            <Button fx:id="boutonFinTour" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clicFinTour" styleClass="btn-secondary" text="🛑 Finir le tour" />
+            <Button fx:id="boutonCarnet" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clicVoirCarnet" styleClass="btn-info" text="📋 Mon Carnet (MySQL)" />
+            
+            <Button fx:id="boutonAccusation" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clicAccusation" styleClass="btn-danger" text="🚨 Accusation Finale">
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin></Button>
+            
+            <Label styleClass="section-label" text="Journal de l'enquête">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin></Label>
+            <TextArea fx:id="zoneJournal" editable="false" prefHeight="220.0" styleClass="journal-area" wrapText="true" />
+         </children>
+      </VBox>
+   </right>
+</BorderPane>

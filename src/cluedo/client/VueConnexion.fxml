@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="320.0" prefWidth="420.0" spacing="18.0" styleClass="main-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cluedo.client.ControleurConnexion">
+   <padding>
+      <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+   <children>
+      <Label styleClass="title-label" text="Connexion au cluedo">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      
+      <TextField fx:id="champNom" promptText="Enterez votre prénom" />
+      <ComboBox fx:id="comboPersonnage" prefWidth="370.0" promptText="Choisissez votre personnage" />
+      
+      <Button fx:id="boutonConnecter" mnemonicParsing="false" onAction="#clicConnecter" prefHeight="38.0" prefWidth="180.0" styleClass="btn-primary" text="Rejoindre le Partie" />
+      
+      <Label fx:id="labelMessage" styleClass="message-label" text=" " />
+   </children>
+</VBox>

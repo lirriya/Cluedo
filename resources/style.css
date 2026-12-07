@@ -1,0 +1,298 @@
+.root {
+    -fx-font-family: "Georgia", "Segoe UI", serif;
+
+    /* definition des variables de couleurs simples */
+    -dark-brown: #1c1613;
+    -black: #16110f;
+    -brown: #1a1412;
+    -dark-black: #110d0b;
+    -light-black: #14100e;
+    -gray-brown: #241e1a;
+    -gold: #cf9f3d;
+    -light-gold: #e0b353;
+    -cream: #f4eae1;
+    -light-brown: #dfcfb7;
+    -pale-brown: #8a766a;
+    -beige: #a69285;
+    -border-brown: #3d312a;
+    -border-dark: #2b211c;
+    -button-brown: #382e27;
+    -border-brown-light: #4f4137;
+    -button-brown-hover: #473b32;
+    -dark-red: #7a1c1c;
+    -border-red: #9c2a2a;
+    -light-red: #942525;
+    -dark-blue: #283a4a;
+    -border-blue: #374f63;
+    -light-blue: #344b5f;
+    -green: #2d6a4f;
+    -light-green: #4b7f52;
+    -red: #a63a3a;
+    -red-notebook: #9b2226;
+}
+
+/* ==========================================================================
+   scene du plateau de jeu
+   ========================================================================== */
+
+/* table de jeu principale */
+.main-pane {
+    -fx-background-color: -dark-brown;
+}
+
+/* barre de statut superieure */
+.header-bar {
+    -fx-background-color: -black;
+    -fx-border-color: -border-brown;
+    -fx-border-width: 0 0 3 0;
+}
+
+/* barres laterales */
+.sidebar {
+    -fx-background-color: -brown;
+    -fx-border-color: -border-brown;
+}
+
+.left-sidebar {
+    -fx-border-width: 0 3 0 0;
+}
+
+.right-sidebar {
+    -fx-border-width: 0 0 0 3;
+}
+
+/* typographies du plateau */
+.status-label {
+    -fx-text-fill: -gold;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.title-label {
+    -fx-text-fill: -cream;
+    -fx-font-weight: bold;
+}
+
+.section-label {
+    -fx-text-fill: -pale-brown;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-transform: uppercase;
+}
+
+.message-label {
+    -fx-text-fill: -beige;
+    -fx-font-style: italic;
+}
+
+/* conteneur des joueurs connectes */
+.players-container {
+    -fx-background-color: -dark-black;
+    -fx-padding: 12px;
+    -fx-background-radius: 4px;
+    -fx-border-color: -border-dark;
+    -fx-border-radius: 4px;
+}
+
+/* tapis de jeu central */
+.board-scroll {
+    -fx-background: -light-black;
+    -fx-background-color: -light-black;
+}
+
+.board-grid {
+    -fx-background-color: -dark-brown;
+}
+
+/* journal des actions */
+.journal-area {
+    -fx-control-inner-background: -black;
+    -fx-text-fill: -light-brown;
+    -fx-font-family: "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-border-color: #2d2420;
+}
+
+/* barres de defilement du plateau */
+.scroll-pane .thumb {
+    -fx-background-color: -border-brown;
+    -fx-background-radius: 4px;
+}
+.scroll-pane .track {
+    -fx-background-color: -black;
+}
+
+/* badges de l'interface du plateau */
+.card-badge {
+    -fx-background-color: -gray-brown;
+    -fx-padding: 6px 12px;
+    -fx-background-radius: 4px;
+    -fx-border-color: -border-brown-light;
+    -fx-border-radius: 4px;
+    -fx-text-fill: -light-brown;
+}
+
+.player-badge {
+    -fx-text-fill: -cream;
+    -fx-font-weight: bold;
+    -fx-padding: 2px;
+}
+
+/* ==========================================================================
+   scene de connexion
+   ========================================================================== */
+
+/* champs de saisie et de selection */
+.text-field, .combo-box {
+    -fx-background-color: -gray-brown;
+    -fx-text-fill: -cream;
+    -fx-background-radius: 4px;
+    -fx-border-color: -border-brown;
+    -fx-border-radius: 4px;
+    -fx-padding: 8px;
+}
+
+/* focus sur champ de saisie */
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -gold;
+}
+
+/* fond du menu deroulant */
+.combo-box-popup .list-view {
+    -fx-background-color: -dark-brown; 
+    -fx-border-color: -border-brown;
+    -fx-border-radius: 4px;
+}
+
+/* lignes du menu deroulant */
+.combo-box-popup .list-cell {
+    -fx-background-color: -gray-brown;
+    -fx-text-fill: -cream;
+    -fx-padding: 10px 12px;
+    -fx-border-color: transparent transparent -border-brown transparent;
+    -fx-border-width: 1px;
+}
+
+/* masquage des lignes vides du menu */
+.combo-box-popup .list-cell:empty {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+/* survol et selection dans le menu */
+.combo-box-popup .list-cell:filled:hover, 
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -border-brown;
+    -fx-text-fill: -gold;
+    -fx-cursor: hand;
+}
+
+/* ==========================================================================
+   scene du carnet de notes
+   ========================================================================== */
+
+/* fond de la grille du carnet */
+.notebook-grid {
+    -fx-background-color: -cream;
+    -fx-padding: 15px;
+}
+
+/* en-tete des colonnes du carnet */
+.notebook-header {
+    -fx-background-color: -gold;
+    -fx-text-fill: -dark-brown;
+    -fx-font-weight: bold;
+    -fx-padding: 8px;
+    -fx-font-family: "Georgia", serif;
+}
+
+/* libelles des cartes du carnet */
+.notebook-card-label {
+    -fx-text-fill: -border-brown;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 10px;
+    -fx-font-family: "Courier New", monospace; 
+}
+
+/* cases de selection des symboles */
+.notebook-symbol {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 5px;
+}
+
+/* ==========================================================================
+   elements partages (boutons et statuts)
+   ========================================================================== */
+
+/* base commune des boutons */
+.button {
+    -fx-background-radius: 4px;
+    -fx-padding: 10px 18px;
+    -fx-font-weight: bold;
+    -fx-font-family: "System";
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 4, 0, 0, 2);
+}
+
+/* bouton principal de connexion et demarrage */
+.btn-primary {
+    -fx-background-color: -gold;
+    -fx-text-fill: -dark-brown;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -light-gold;
+}
+
+/* bouton secondaire de deplacement et action */
+.btn-secondary {
+    -fx-background-color: -button-brown;
+    -fx-text-fill: -cream;
+    -fx-border-color: -border-brown-light;
+    -fx-border-radius: 4px;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -button-brown-hover;
+}
+
+/* bouton critique d'accusation finale */
+.btn-danger {
+    -fx-background-color: -dark-red;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: -border-red;
+    -fx-border-radius: 4px;
+}
+
+.btn-danger:hover {
+    -fx-background-color: -light-red;
+}
+
+/* bouton d'ouverture du carnet */
+.btn-info {
+    -fx-background-color: -dark-blue;
+    -fx-text-fill: -cream;
+    -fx-border-color: -border-blue;
+    -fx-border-radius: 4px;
+}
+
+.btn-info:hover {
+    -fx-background-color: -light-blue;
+}
+
+/* statuts colores de confirmation et de validation */
+.text-success {
+    -fx-text-fill: -green;
+    -fx-font-weight: bold;
+}
+
+/* statuts colores d'erreur et d'elimination */
+.text-danger {
+    -fx-text-fill: -red-notebook;
+    -fx-font-weight: bold;
+}
